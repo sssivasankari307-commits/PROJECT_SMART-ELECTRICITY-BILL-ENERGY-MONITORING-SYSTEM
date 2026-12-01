@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <header>
+        <h1>⚡ Smart Energy</h1>
+        <p>Electricity Bill & Energy Monitoring System</p>
+        <button class="logout" onclick="logout()">Logout</button>
+    </header>
+
+    <h2>Home Dashboard</h2>
+    <p class="welcome">Monitor your electricity usage and manage your monthly budget.</p>
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <span>⚡</span>
+            <h3>Total Units</h3>
+            <h2 id="units">0 kWh</h2>
+            <p>Monthly consumption</p>
+        </div>
+
+        <div class="summary-card">
+            <span>💰</span>
+            <h3>Estimated Bill</h3>
+            <h2 id="bill">₹0</h2>
+            <p>Monthly bill estimate</p>
+        </div>
+
+        <div class="summary-card">
+            <span>🎯</span>
+            <h3>Monthly Budget</h3>
+            <h2 id="budgetDisplay">₹2000</h2>
+            <p id="budgetStatus">Set your budget</p>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h3>📊 Monthly Budget</h3>
+        <input type="number" id="budget" value="2000" min="0">
+        <button onclick="calculateBill()">Update Budget</button>
+    </section>
+
+    <section class="section">
+        <h3>🏠 Select Your Appliances</h3>
+        <p>Enter the quantity of appliances in your home.</p>
+
+    <section class="section">
+        <h3>💡 Energy Saving Tips</h3>
+        <ul>
+            <li>Switch off lights and fans when not in use.</li>
+            <li>Use LED bulbs to reduce electricity consumption.</li>
+            <li>Keep your AC temperature between 24°C and 26°C.</li>
+            <li>Unplug electrical appliances when not required.</li>
+        </ul>
+    </section>
+    <section class="section" id="appliances">
+    <h3>🏠 My Household Appliances</h3>
+    <p>Select appliances and enter their quantities.</p>
+
+    <div class="add-appliance">
+        <select id="applianceSelect">
+            <option value="">Select Appliance</option>
+            <option value="fan">Fan</option>
+            <option value="light">LED Light</option>
+            <option value="ac">Air Conditioner</option>
+            <option value="fridge">Refrigerator</option>
+            <option value="tv">Television</option>
+            <option value="washing">Washing Machine</option>
+            <option value="heater">Water Heater</option>
+            <option value="laptop">Laptop</option>
+            <option value="pump">Water Pump</option>
+            <option value="microwave">Microwave</option>
+            <option value="iron">Electric Iron</option>
+            <option value="computer">Desktop Computer</option>
+        </select>
+
+        <button onclick="addAppliance()">+ Add Appliance</button>
+    </div>
+
+    <div id="applianceList"></div>
+
+    <button class="calculate" onclick="calculateBill()">
+        Calculate Electricity Bill
+    </button>
+</section>
+
+    <footer>
+        Smart Energy Monitoring System © 2026
+    </footer>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

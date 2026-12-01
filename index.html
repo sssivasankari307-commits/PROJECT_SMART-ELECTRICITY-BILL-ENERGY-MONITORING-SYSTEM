@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN AND REGISTRATION -->
+
+<section id="authPage" class="auth-container">
+
+    <div class="auth-box">
+
+        <h1>⚡ Smart Energy</h1>
+        <p>Electricity Bill & Energy Monitoring System</p>
+
+        <div class="auth-tabs">
+            <button onclick="showForm('login')">Login</button>
+            <button onclick="showForm('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+
+            <h2>Welcome Back!</h2>
+
+            <input type="email" id="loginEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="loginPassword"
+                   placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <!-- Registration Form -->
+        <form id="registerForm" class="hidden">
+
+            <h2>Create Account</h2>
+
+            <input type="text" id="regName"
+                   placeholder="Full Name" required>
+
+            <input type="email" id="regEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="regPassword"
+                   placeholder="Create Password" required>
+
+            <button type="submit">Register</button>
+
+            <p id="registerMessage"></p>
+
+        </form>
+
+    </div>
+</section>
+
+
+<!-- HOME DASHBOARD -->
+
+<section id="dashboardPage" class="hidden">
+
+    <header>
+        <h2>⚡ Smart Energy</h2>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#appliances">Appliances</a>
+            <button onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h1>Welcome, <span id="userName">User</span>!</h1>
+        <p>Monitor your household electricity usage.</p>
+
+        <!-- Dashboard Cards -->
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Units Consumed</h3>
+                <h2 id="totalUnits">0 kWh</h2>
+                <p>Estimated monthly usage</p>
+            </div>
+
+            <div class="card">
+                <h3>Estimated Electricity Bill</h3>
+                <h2 id="totalBill">₹0</h2>
+                <p>Estimated monthly cost</p>
+            </div>
+
+            <div class="card">
+                <h3>Monthly Budget</h3>
+                <h2 id="budgetDisplay">₹0</h2>
+                <p>Your spending limit</p>
+            </div>
+
+        </div>
+
+        <!-- Budget -->
+
+        <div class="panel">
+            <h2>Set Monthly Electricity Budget</h2>
+
+            <input type="number" id="budget"
+                   placeholder="Enter your budget in ₹"
+                   min="0">
+
+            <button onclick="saveBudget()">Save Budget</button>
+
+            <h3 id="budgetStatus">
+                Set your budget to monitor spending.
+            </h3>
+        </div>
+
+
+        <!-- Appliances -->
+
+        <div class="panel" id="appliances">
+
+            <h2>My Household Appliances</h2>
+
+            <p>Enter the quantity of appliances in your house.</p>
+
+            <div id="applianceList"></div>
+
+            <button onclick="calculateBill()">
+                Calculate Electricity Bill
+            </button>
+
+        </div>
+
+        <!-- Appliance Results -->
+
+        <div class="panel">
+
+            <h2>Appliance-wise Consumption</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Quantity</th>
+                            <th>Units / Month</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <h3>Smart Electricity Monitoring System</h3>
+        <p>Save Energy | Reduce Bills | Protect Environment</p>
+    </footer>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
